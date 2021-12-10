@@ -17,7 +17,8 @@ import {Select} from '@dpdfe/antd-pinyin-select';
 
 
 function MySelect() {
-    return <Select 补充传参>
+    // sort、separator等为在Antd Select的基础上扩充的可选参数，详情见下[扩充的配置项]
+    return <Select sort="DESC" separator=",">
         ...
     </Select>
 }
@@ -52,3 +53,12 @@ function MySelect() {
 }
 
 ```
+
+## 扩充的配置项
+| 参数         | 类型                               | 说明                                                                                                                                         | 默认值 |
+| ------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| sort         | 'ASC' \| 'DESC' \| 'AUTO' \| 'RAW' | AUTO: 是否将匹配后的结果按照匹配相似度排序，相信度越高，在结果数组中越靠前，如果相似度相同，则按照字母升序。如果为 RAW，则按照用户传入的顺序 | AUTO   |
+| multiple     | 'ALL' \| 'ANY'                     | 多词同时搜索时，搜索策略，ALL(需全部命中)、ANY(命中一个即可，默认值)                                                                         | ALL    |
+| separator    | String                             | 多词同时搜索时，分隔符，默认空格                                                                                                             | ' '    |
+| textProvider | (item: T) => string                | 自定义提供要匹配的字段                                                                                                                       | -      |
+
