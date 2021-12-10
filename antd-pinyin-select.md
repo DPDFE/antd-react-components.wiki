@@ -37,12 +37,12 @@ function MySelect() {
         [
             "import",
             {
-                "libraryName": "antd",
-                "style": true,
+                libraryName: "antd",
+                style: true,
                 customName: (name, file) => {
 
-                    if (name === 'select') {
-                        return '@dpdfe/antd-pinyin-select/es';
+                    if (name === "select") {
+                        return "@dpdfe/antd-pinyin-select/es";
                     }
 
                     return `antd/es/${name}`;
